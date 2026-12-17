@@ -15,7 +15,7 @@ async function page() {
     loader: { '.woff2': 'dataurl', '.woff': 'empty', '.mp3': 'dataurl', '.json': 'json', '.bin': 'binary', '.webp': 'dataurl' }, legalComments: 'none',
   })
   const text = end => out.outputFiles.find(f => f.path.endsWith(end)).text
-  return (await read('src/index.html')).replace('/* styles */', () => text('.css')).replace('/* script */', () => text('.js').replaceAll('</script', '<\\/script')).replace('</body>', () => `<!--\nBodies: MakeHuman (CC0). Poses: GrappleMap (public domain). Skeleton: adapted from Z-Anatomy and BodyParts3D, CC BY-SA 4.0. All sources: https://github.com/fica99/bjj-armbar/blob/main/film/CREDITS.md\n\n${licenses.join('\n').replaceAll('--', '- -')}\n-->\n</body>`)
+  return (await read('src/index.html')).replace('/* styles */', () => text('.css')).replace('/* script */', () => text('.js').replaceAll('</script', '<\\/script')).replace('</body>', () => `<!--\nBodies: MakeHuman (CC0). Poses: GrappleMap (public domain). Skeleton: adapted from Z-Anatomy and BodyParts3D, CC BY-SA 4.0. All sources: https://github.com/ficarolls/bjj-armbar/blob/main/film/CREDITS.md\n\n${licenses.join('\n').replaceAll('--', '- -')}\n-->\n</body>`)
 }
 
 if (process.argv.includes('--serve')) createServer(async (q, r) => { try { r.setHeader('content-type', 'text/html'); r.end(await page()) } catch (e) { r.statusCode = 500; r.end(String(e)) } }).listen(5180, '127.0.0.1', () => console.log('http://127.0.0.1:5180'))
