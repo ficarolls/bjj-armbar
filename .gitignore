@@ -1,0 +1,6 @@
+node_modules/
+shots/
+film/out/
+*.log
+__pycache__/
+audio/work/music/

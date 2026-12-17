@@ -1,0 +1,119 @@
+/* Patches sewn onto the picture: ink cotton, cream thread, one row of stitches along the edge. The timeline is a belt. */
+@font-face { font-family: Anybody; font-weight: 100 900; font-stretch: 50% 150%; src: url('@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2') format('woff2'); font-display: block }
+@font-face { font-family: Instrument; font-weight: 400 700; font-stretch: 75% 100%; src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-standard-normal.woff2') format('woff2'); font-display: block }
+
+:root {
+  --ink: #101013; --ink2: #24242a; --cream: #f7f3ea; --dim: #bdb8ae; --red: #cf1a10; --dye: #f4efe4; --on: #101013;
+  --pad: max(22px, env(safe-area-inset-left)); --padr: max(22px, env(safe-area-inset-right)); --top: max(18px, env(safe-area-inset-top)); --low: max(22px, env(safe-area-inset-bottom)); --out: cubic-bezier(.16, 1, .3, 1);
+  --drop: 0 10px 26px rgba(8, 6, 16, .30);
+}
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+html, body, main { height: 100% }
+html, body { overflow: hidden; background: #efe9dd; overscroll-behavior: none }
+body { font: 500 16px/1.42 Instrument, 'Helvetica Neue', sans-serif; color: var(--cream); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none }
+::selection { background: var(--red); color: var(--cream) }
+:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; box-shadow: 0 0 0 7px var(--ink) }
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; opacity: 0; transition: opacity .8s var(--out); cursor: grab }
+#gl:focus-visible { outline-offset: -6px; box-shadow: none }
+.ready #gl { opacity: 1 }
+.pull #gl { cursor: pointer }
+.grab, .grab * { cursor: grabbing !important }
+svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
+
+button, a.tool { font: inherit; font-weight: 600; color: var(--cream); background: var(--ink); border: 0; border-radius: 10px; cursor: pointer; touch-action: manipulation; text-decoration: none; transition: background-color .18s, color .18s, transform .35s var(--out) }
+button:hover, a.tool:hover { background: var(--ink2) }
+button:active { transform: scale(.97) }
+
+header { position: fixed; top: var(--top); left: var(--pad); pointer-events: none }
+h1 { font: 900 58px/.86 Anybody, sans-serif; font-stretch: 62%; text-transform: uppercase; letter-spacing: -.005em; color: var(--on); transition: color .6s }
+
+.tools { position: fixed; top: var(--top); right: var(--padr); display: flex; gap: 8px }
+.tool { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 46px; padding: 0 16px 0 12px; box-shadow: var(--drop) }
+.tool.icon { width: 46px; padding: 0 }
+.tool[aria-pressed=true] { background: var(--cream); color: var(--ink) }
+#mute .slash, #mute[aria-pressed=true] .wave { display: none }
+#mute[aria-pressed=true] { background: var(--ink); color: var(--cream) }
+#mute[aria-pressed=true] .slash { display: inline }
+#full { display: none }
+
+/* marks on the bodies */
+#marks { position: fixed; inset: 0; pointer-events: none; overflow: hidden }
+#marks button { position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; padding: 0; border-radius: 50%; background: none; pointer-events: auto; transition: opacity .3s }
+#marks button::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: var(--cream); border: 5px solid var(--ink); box-shadow: 0 3px 10px rgba(8, 6, 16, .4); transition: inset .35s var(--out), background-color .2s }
+#marks button:hover::before { inset: 6px }
+#marks button.on::before { inset: 6px; background: var(--red); border-color: var(--cream) }
+#marks button.off { opacity: 0; pointer-events: none }
+
+footer { position: fixed; left: var(--pad); right: var(--padr); bottom: var(--low); display: grid; gap: 14px; pointer-events: none }
+footer > * { pointer-events: auto }
+#card { position: relative; width: 372px; padding: 24px 22px 20px; border-radius: 14px; background: var(--ink); box-shadow: var(--drop) }
+#card::after { content: ''; position: absolute; inset: 7px; border: 1.5px dashed rgba(247, 243, 234, .30); border-radius: 9px; pointer-events: none }
+h2 { font: 900 31px/.95 Anybody, sans-serif; font-stretch: 74%; text-wrap: balance }
+#text { margin-top: 9px; min-height: 4.26em; color: #e4dfd4; text-wrap: pretty }
+#points, #wrong { display: grid; gap: 2px; margin: 12px -8px 0 }
+#points button, #wrong button { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; text-align: left; border-radius: 7px }
+#points button::before { content: ''; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--cream); transition: background-color .2s }
+#points button[aria-pressed=true] { background: var(--ink2) }
+#points button[aria-pressed=true]::before { background: var(--red) }
+#wrong { margin-top: 8px; padding-top: 12px; border-top: 1.5px dashed rgba(247, 243, 234, .30); margin-inline: 0 }
+#wrongname { font-size: 15px; color: var(--dim) }
+#wrong div { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px }
+#wrong button { min-height: 42px; padding: 0 12px; background: var(--ink2); justify-content: center }
+#wrong button:hover { background: #34343c }
+#wrong button[aria-pressed=true] { background: var(--red) }
+
+.deck { display: flex; align-items: center; gap: 16px }
+#play { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; box-shadow: var(--drop) }
+#play svg { width: 30px; height: 30px; fill: currentColor; stroke: none }
+#play .stop, .playing #play .go { display: none }
+.playing #play .stop { display: inline }
+#belt { position: relative; flex: 1; height: 62px; display: flex; align-items: center; gap: 5px; cursor: grab; touch-action: none; border-radius: 10px }
+#belt i { position: relative; flex: 1; height: 36px; border-radius: 4px; box-shadow: var(--drop); --c: #f4efe4; --bar: #101013; --s: rgba(0, 0, 0, .17);
+  background: linear-gradient(90deg, transparent 72%, var(--bar) 72% 91%, transparent 91%), repeating-linear-gradient(90deg, transparent 0 8px, var(--c) 8px 12px), repeating-linear-gradient(0deg, transparent 0 5.200px, var(--s) 5.200px 7px), var(--c); transition: height .4s var(--out) }
+#belt i:nth-of-type(2) { --c: #1d4df0; --s: rgba(255, 255, 255, .26) }
+#belt i:nth-of-type(3) { --c: #7a2fe8; --s: rgba(255, 255, 255, .26) }
+#belt i:nth-of-type(4) { --c: #8f4a1a; --s: rgba(255, 255, 255, .24) }
+#belt i:nth-of-type(5) { --c: #1b1b20; --bar: #e01d12; --s: rgba(255, 255, 255, .20) }
+#belt i.on { height: 46px }
+#knot { position: absolute; left: 0; top: 50%; width: 70px; height: 57px; margin: -24px 0 0 -35px; pointer-events: none; filter: drop-shadow(0 5px 8px rgba(8, 6, 16, .45)); will-change: transform }
+#knot svg { width: 100%; height: 100%; stroke-width: 2.200; fill: var(--dye); stroke: var(--line, rgba(16, 16, 19, .62)); transition: fill .5s }
+#knot .fold { fill: none }
+
+#hint, #say { position: fixed; left: 50%; top: calc(var(--top) + 74px); transform: translateX(-50%); padding: 11px 18px; border-radius: 10px; background: var(--ink); box-shadow: var(--drop); font-weight: 600; white-space: nowrap; pointer-events: none; transition: opacity .35s, translate .5s var(--out) }
+#say { background: var(--red); color: #fff; font-size: 17px }
+#say:empty, .moved #hint, #hint.off { opacity: 0; translate: 0 -10px }
+#say:not(:empty) ~ #hint { opacity: 0 }
+
+#wait { position: fixed; inset: auto 0 46%; text-align: center; font-weight: 600; color: var(--ink) }
+.ready #wait, .dead #wait { display: none }
+body:not(.ready) :is(footer, .tools, #hint, #marks) { visibility: hidden }
+
+#sorry { display: none; position: fixed; inset: 0; place-content: center; justify-items: center; gap: 12px; padding: 30px; text-align: center; background: var(--ink) }
+#sorry p { max-width: 46ch; color: #e4dfd4 }
+.dead #sorry { display: grid }
+.dead footer, .dead header, .dead .tools, .dead #hint, .dead #marks { display: none }
+
+/* narrow or low windows: the card becomes a strip over the belt */
+@media (max-width: 760px), (max-height: 640px) {
+  :root { --pad: max(14px, env(safe-area-inset-left)); --padr: max(14px, env(safe-area-inset-right)); --low: max(14px, env(safe-area-inset-bottom)); --top: max(14px, env(safe-area-inset-top)) }
+  h1 { font-size: 34px; line-height: 1.2 }
+  .tool { width: 44px; height: 44px; padding: 0 } .tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  #card { width: auto; padding: 18px 18px 14px } h2 { font-size: 25px } #text { margin-top: 5px; min-height: 2.840em; font-size: 15px }
+  #points { display: flex; gap: 6px; margin: 10px 0 0 } #points button { flex: 1; min-width: 0; justify-content: center; text-align: center; padding: 4px 6px; font-size: 14px; line-height: 1.15; background: var(--ink2) } #points button::before { display: none } #points button[aria-pressed=true] { background: var(--cream); color: var(--ink) }
+  #wrong { margin-top: 10px; padding-top: 8px } #wrongname { display: none } #wrong div { margin: 0; flex-wrap: nowrap; gap: 6px } #wrong button { flex: 1; min-width: 0; padding: 4px 6px; font-size: 14px; line-height: 1.15; text-align: center }
+  .deck { gap: 10px } #play { width: 52px; height: 52px } #belt { height: 52px; gap: 3px; margin-left: 14px } #belt i { height: 28px } #belt i.on { height: 36px } #knot { width: 54px; height: 44px; margin: -19px 0 0 -27px } footer { gap: 10px }
+  #hint, #say { top: calc(var(--top) + 56px); font-size: 15px; padding: 9px 14px }
+}
+@media (max-height: 640px) and (min-width: 600px) { #card { width: 320px } #points, #wrong div { flex-wrap: wrap } #points button { flex: 1 1 100%; min-height: 34px } #wrong button { min-height: 38px } #text { min-height: 4.260em } h1 { font-size: 36px } }
+@media (max-height: 420px) and (min-width: 600px) { #text { font-size: 14px; min-height: 4.260em } #card { padding: 14px 16px 12px; width: 300px } #points { margin-top: 6px; flex-wrap: nowrap } #points button { flex: 1; font-size: 12.500px; min-height: 42px } h2 { font-size: 21px } #wrong { margin-top: 6px; padding-top: 6px } #wrong button { min-height: 34px; font-size: 12.500px } footer { gap: 8px } }
+
+@media (max-width: 380px) { header { top: calc(var(--top) + 54px) } #hint, #say { top: calc(var(--top) + 98px) } }
+
+/* inside a post on X: a small square */
+.embed header { top: var(--top) }
+.embed #full { display: inline-flex } .embed #slow, .embed #mute, .embed #reset { display: none }
+.embed h1 { font-size: 34px }
+@media (max-width: 420px) { .embed #card { padding: 13px 14px 11px } .embed #text { display: none } .embed h2 { font-size: 20px } .embed #points { margin-top: 8px } .embed #points button, .embed #wrong button { font-size: 12.500px; min-height: 38px } .embed #hint { display: none } }
+@media (max-width: 300px) { .embed #points { display: none } .embed #wrong { margin-top: 4px; border: 0; padding-top: 0 } .embed h1 { font-size: 28px } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important } }
